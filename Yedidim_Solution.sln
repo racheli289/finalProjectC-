@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36221.1 d17.14
+VisualStudioVersion = 17.14.36221.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yedidim_1UI", "Yedidim\Yedidim_1UI.csproj", "{FF45BBF2-C36B-4C63-BAB9-4B1696EB4DE0}"
 EndProject
@@ -12,6 +12,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YZ_Entities", "Entities\YZ_Entities.csproj", "{794F9461-886F-4722-80D9-6C7AFF61D723}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YZ_Warehouse", "Warehouse\YZ_Warehouse.csproj", "{005442CF-57BD-4FC0-888E-C6B564DAE784}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DALByADO_SQL_DB", "DALByADO_SQL_DB\DALByADO_SQL_DB.csproj", "{26D4B69C-8D31-E802-A75B-7ECF5C49556A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF", "WPF\WPF.csproj", "{14EDF88E-76D7-4FD1-BCBF-C6CF9C561C27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_interfaces", "DAL_interfaces\DAL_interfaces.csproj", "{E9F9C837-2FDF-7989-54E9-0B332C3C3C6A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +45,18 @@ Global
 		{005442CF-57BD-4FC0-888E-C6B564DAE784}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{005442CF-57BD-4FC0-888E-C6B564DAE784}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{005442CF-57BD-4FC0-888E-C6B564DAE784}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26D4B69C-8D31-E802-A75B-7ECF5C49556A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26D4B69C-8D31-E802-A75B-7ECF5C49556A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26D4B69C-8D31-E802-A75B-7ECF5C49556A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26D4B69C-8D31-E802-A75B-7ECF5C49556A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14EDF88E-76D7-4FD1-BCBF-C6CF9C561C27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14EDF88E-76D7-4FD1-BCBF-C6CF9C561C27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14EDF88E-76D7-4FD1-BCBF-C6CF9C561C27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14EDF88E-76D7-4FD1-BCBF-C6CF9C561C27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E9F9C837-2FDF-7989-54E9-0B332C3C3C6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E9F9C837-2FDF-7989-54E9-0B332C3C3C6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E9F9C837-2FDF-7989-54E9-0B332C3C3C6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E9F9C837-2FDF-7989-54E9-0B332C3C3C6A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

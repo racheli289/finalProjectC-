@@ -7,6 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DALByADO_SQL_DB\DALByADO_SQL_DB.csproj" />
+    <ProjectReference Include="..\DAL_interfaces\DAL_interfaces.csproj" />
     <ProjectReference Include="..\Yedidim_3DAL\Yedidim_3DAL.csproj" />
   </ItemGroup>
 

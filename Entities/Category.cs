@@ -12,7 +12,11 @@ namespace YZ_Entities
         public  int IdCategory { get; set; }
         public ReadingType readingType { get; set; }//סוג הקריאה
         public Category() {
-            IdCategory = nextId++;
+            IdCategory = configuration.NextCallId++ ;
+        }
+        public override string ToString()
+        {
+            return IdCategory.ToString();
         }
 
     }

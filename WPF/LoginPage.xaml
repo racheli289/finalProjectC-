@@ -1,0 +1,36 @@
+﻿<Window x:Class="WPF.LoginPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF"
+        mc:Ignorable="d"
+        FlowDirection="RightToLeft"
+        Title="LoginPage" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="114*" />
+            <ColumnDefinition Width="97*" />
+            <ColumnDefinition Width="474*"/>
+            <ColumnDefinition Width="114*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+        <StackPanel Grid.ColumnSpan="4" Margin="114,54,114,54" Grid.RowSpan="3"    >
+            <Label Content="Login" HorizontalAlignment="Center" FontSize="30"/>
+            <Label Content="שם משתמש:" HorizontalAlignment="Center"/>
+            <TextBox x:Name="txtUsername" Width="200"   HorizontalAlignment="Center"/>
+            <Label Content="סיסמה:" HorizontalAlignment="Center"/>
+            <PasswordBox  x:Name="txtPassword" Width="200" PasswordChar="$"   HorizontalAlignment="Center"/>
+
+            <Button x:Name="btnVolunteer"   Content="היכנס למערכת..." 
+            Margin="100,40" Click="btnLogin_Click"/>
+            <Button x:Name="btnRegister"   Content="להרשמה" Width="200"
+            Click="btnRegister_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

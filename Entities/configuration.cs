@@ -10,7 +10,8 @@ namespace YZ_Entities
     {
         public static int NextCallId = 1;//מספר מזהה קריאה
         public static int NextVolunteerId = 1;//מספר מזהה למתנדב החדש הבא
-       // public static DateTime clock {  get; set; }=DateTime.Now;
+        public static int NextCategoryId = 1; // מספר מזהים לקטגוריות
+        // public static DateTime clock {  get; set; }=DateTime.Now;
         //public static int GetNextCallId()
         //{
         //    return NextCallId++;
@@ -18,6 +19,14 @@ namespace YZ_Entities
         public static int GetNextVolunteerId()
         {
             return NextVolunteerId++;
+        }
+        public static int GetNextCallId()
+        {
+            return NextCallId++;
+        }
+        public static int GetNextCategoryId()
+        {
+            return NextCategoryId++; // כל קריאה תחזיר ID חדש לקטגוריה
         }
 
 

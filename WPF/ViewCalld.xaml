@@ -1,0 +1,52 @@
+﻿<Window x:Class="WPF.ViewCalld"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF"
+        mc:Ignorable="d"
+         FlowDirection="RightToLeft"
+        Title="ViewCalld" Height="450" Width="800">
+    <Grid>
+        <StackPanel Margin="20">
+            <Label x:Name="lblHelloUser" Content="" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Background="LightYellow" Margin="0,0,0,20"/>
+            <Label Content="רשימת קריאות פתוחות" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <TextBlock Text="סנן לפי קטגוריה:" FontWeight="Bold" />
+            <ComboBox x:Name="CategoriesComboBox" Width="200" Margin="0,0,0,10" />
+
+
+
+            <StackPanel x:Name="spForAdminOnly">
+               
+            </StackPanel>
+
+            <Button Content="סנן" Width="100" Click="FilterButton_Click" />
+            <DataGrid x:Name="dgCalls" AutoGenerateColumns="True" MaxHeight="200"  />
+
+            <ListView x:Name="CallsListView" Margin="20" MaxHeight="200" >
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="קוד קריאה" DisplayMemberBinding="{Binding IdCall}" Width="100"/>
+                        <GridViewColumn Header="תאור קריאה" DisplayMemberBinding="{Binding Description}" Width="150"/>
+                        <GridViewColumn Header="קטגוריה" DisplayMemberBinding="{Binding category}" Width="50"/>
+                        <GridViewColumn Header="כתובת" DisplayMemberBinding="{Binding AdressCall}" Width="100"/>
+                        <GridViewColumn Header="זמן פתיחת הקריאה" DisplayMemberBinding="{Binding DateCreated,StringFormat=HH:mm}" Width="100" />
+                        <GridViewColumn Header="זמן סגירת הקריאה" DisplayMemberBinding="{Binding TargeTime,StringFormat=HH:mm}" Width="100" />
+
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+        </StackPanel>
+        <StackPanel Grid.Row="2"
+  Orientation="Horizontal"
+  HorizontalAlignment="Right"
+  Margin="0,370,20,0">
+            <Button x:Name="btnAddCall"
+  Width="120"
+  Height="30"
+  Content="הוספת הקריאה" Click="btnAddCall_Click"/>
+        </StackPanel>
+        
+    </Grid>
+</Window>

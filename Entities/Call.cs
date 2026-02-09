@@ -18,7 +18,6 @@ namespace YZ_Entities
         public DateTime TargeTime { get; set; }//זמן יעד
       //  public ReadingType ReadingType { get; set; }//סוג הקריאה
       public Call() { 
-        IdCall=configuration.NextCallId;
         DateCreated = configuration.Clock;
         }
         public override string ToString() {
