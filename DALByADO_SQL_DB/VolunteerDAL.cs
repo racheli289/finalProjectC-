@@ -13,7 +13,8 @@ namespace DALByADO_SQL_DB
 {
     public class VolunteerDAL: IVolunteerDal
     {
-        static string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=M:\\000000000000מחשבים לא מתוגבר שנה ב\\תלמידות\\הני\\c#\\Yedidim_Solution\\VolunteerDB.mdf;Integrated Security=True;Connect Timeout=30";
+       // static string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=M:\\!!מחשבים לא מתוגבר שנה ב\\תלמידות\\הני\\c#\\Yedidim_Solution\\VolunteerDB.mdf;Integrated Security=True;Connect Timeout=30";
+        static string connectionString = Common.ConnectionString;
         //הוספת מתנדב
         public bool AddVolunteer(Volunteer v)
         {
@@ -81,14 +82,14 @@ namespace DALByADO_SQL_DB
 
 
         //מחיקת מתנדב
-        public bool DeleteVolanteer(string identityNumber)
+        public bool DeleteVolanteer(Volunteer v)
         {
 
             SqlConnection conn = new SqlConnection(connectionString);
 
             SqlCommand command = new SqlCommand();
             command.Connection = conn;
-            command.CommandText = $"DELETE FROM Users WHERE IDNumber = '{identityNumber}'";
+            command.CommandText = $"DELETE FROM Users WHERE IDNumber = '{v.IdentityNumber}'";
 
             try
             {

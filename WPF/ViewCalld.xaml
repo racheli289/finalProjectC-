@@ -28,7 +28,7 @@
                     <GridView>
                         <GridViewColumn Header="קוד קריאה" DisplayMemberBinding="{Binding IdCall}" Width="100"/>
                         <GridViewColumn Header="תאור קריאה" DisplayMemberBinding="{Binding Description}" Width="150"/>
-                        <GridViewColumn Header="קטגוריה" DisplayMemberBinding="{Binding category}" Width="50"/>
+                        <GridViewColumn Header="קטגוריה" DisplayMemberBinding="{Binding Category}" Width="50"/>
                         <GridViewColumn Header="כתובת" DisplayMemberBinding="{Binding AdressCall}" Width="100"/>
                         <GridViewColumn Header="זמן פתיחת הקריאה" DisplayMemberBinding="{Binding DateCreated,StringFormat=HH:mm}" Width="100" />
                         <GridViewColumn Header="זמן סגירת הקריאה" DisplayMemberBinding="{Binding TargeTime,StringFormat=HH:mm}" Width="100" />

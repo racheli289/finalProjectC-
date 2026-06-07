@@ -1,4 +1,5 @@
 ﻿using DAL_interfaces;
+using DTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,12 +24,12 @@ namespace WPF
     public partial class CreateNewCall : Window
     {
         static ICategoryDal dalCat = Cash.GetCategoryByConfig();
-        CategoryBL categorybl = new CategoryBL(dalCat);
-        List<Category> categories = new List<Category>();
-        Category category = new Category();
+        CategoryBL categorybl = new CategoryBL(dalCat, BlMapper.Instance);
+        List<CategoryDTO> categories = new List<CategoryDTO>();
+        CategoryDTO category = new CategoryDTO();
 
         static IcallDal dalCall = Cash.GetCallByConfig();
-        CallBL callBl = new CallBL(dalCall);
+        CallBL callBl = new CallBL(dalCall, BlMapper.Instance);
         public CreateNewCall()
         {
             InitializeComponent();
@@ -50,20 +51,20 @@ namespace WPF
             if (cbCalls.SelectedItem == null)
                 return;
 
-            category = (Category)cbCalls.SelectedItem;
+            category = (CategoryDTO)cbCalls.SelectedItem;
         }
 
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            Call c = new Call()
+            CallDTO callDto = new CallDTO()
             {
                 Description = txtDescription.Text,
                 AdressCall = txtAdress.Text,
                 TargeTime = Convert.ToDateTime(dpOpeningTime.Text),
                 DateCreated = Convert.ToDateTime(dpTimeTarget.Text),
-                category = category,
+                Category = category,
             };
-            callBl.AddCall(c);
+            callBl.AddCall(BlMapper.Instance.Map<Call>(callDto));
             MessageBox.Show("Call created successfully!");
         }
     }

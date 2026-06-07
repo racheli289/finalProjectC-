@@ -10,7 +10,7 @@ namespace DAL_interfaces
     public interface IVolunteerDal
     {
         public bool AddVolunteer(Volunteer v);
-        public bool DeleteVolanteer(string identityNumber);
+        public bool DeleteVolanteer(Volunteer v);
         public Volunteer GetVolunteerByID(int volunteerID);
         public Volunteer Authenticate(Volunteer v);
 

@@ -6,8 +6,8 @@ namespace DALByADO_SQL_DB
 {
     public class CategoryDal: ICategoryDal
     {
-        static string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=M:\\000000000000מחשבים לא מתוגבר שנה ב\\תלמידות\\הני\\c#\\Yedidim_Solution\\VolunteerDB.mdf;Integrated Security=True;Connect Timeout=30";
-
+      //  static string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=M:\\000000000000מחשבים לא מתוגבר שנה ב\\תלמידות\\הני\\c#\\Yedidim_Solution\\VolunteerDB.mdf;Integrated Security=True;Connect Timeout=30";
+        static string connectionString = Common.ConnectionString;
         public List<Category> GetAllCategories()
         {
             List<Category> categories = new List<Category>();

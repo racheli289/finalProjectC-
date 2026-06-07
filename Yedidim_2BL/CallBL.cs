@@ -1,4 +1,7 @@
-﻿using DAL_interfaces;
+﻿using AutoMapper;
+using BL_Interfaces;
+using DAL_interfaces;
+using DTO;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,29 +12,42 @@ using YZ_Entities;
 
 namespace Yedidim_2BL
 {
-    public class CallBL
+    public class CallBL: ICallBl
     {
         private readonly IcallDal _callDal;
-        public CallBL(IcallDal callDal)
+        private readonly IMapper _mapper;
+        public CallBL(IcallDal callDal, IMapper mapper)
         {
             _callDal = callDal;
+            _mapper = mapper;
         }
+        public void AddCall(CallDTO call)
+        {
+          _callDal.InsertCall(_mapper.Map<Call>(call));
+           
+        }
+
         public void AddCall(Call call)
         {
             _callDal.InsertCall(call);
         }
-        public List<Call> GetAllCals()
+
+        public List<CallDTO> GetAllCals()
         {
-            return _callDal.GetAllCallswithouVolunteer();
+           var vlDTOs= _mapper.Map <List<CallDTO>>(_callDal.GetAllCallswithouVolunteer());
+            return vlDTOs;
         }
-        public List<string> GetCallsByCategory(Category c) { 
+            
+        public List<string> GetCallsByCategory(CategoryDTO c) { 
         return _callDal.GetCallsByCategory(c.IdCategory).Select(call => call.Description).ToList();
         }
         public bool UpdateCall(int idVolunteer, int idcall)
         {
            return  _callDal.UpdateCall(idVolunteer, idcall);
         }
+
        
+
 
 
 

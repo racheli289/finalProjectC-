@@ -1,5 +1,5 @@
 ﻿using DAL_interfaces;
-using DALByADO_SQL_DB;
+//using DALByADO_SQL_DB;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -38,7 +38,7 @@ namespace WPF
         }
         public static IVolunteerDal GetVolunteerByConfig()
         {
-            string dalName = ConfigurationManager.AppSettings["VolunteerDAL"] ?? throw new Exception("dal not found in config file");
+            string dalName = ConfigurationManager.AppSettings["VolunteerDal"] ?? throw new Exception("dal not found in config file");
             string assemblyName = ConfigurationManager.AppSettings["DalAssemblyName"] ?? throw new Exception("assembly not found in config file");
             dalName += $", {assemblyName}";
             string assemblyFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, $"{assemblyName}.dll");

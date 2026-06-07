@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DAL_interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,8 +13,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Yedidim_2BL;
 using YZ_Entities;
-
 namespace WPF
 {
     /// <summary>
@@ -21,18 +22,26 @@ namespace WPF
     /// </summary>
     public partial class LoginPage : Window
     {
+        static IVolunteerDal dalVolunteer = Cash.GetVolunteerByConfig();
+        VolunteerBL bl = new VolunteerBL(dalVolunteer, BlMapper.Instance);
+
         public LoginPage()
         {
             InitializeComponent();
             txtPassword.Password = "1234";
             txtUsername.Text = "Daniel Cohen";
         }
+
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            Yedidim_2BL.VolunteerBL bl = new Yedidim_2BL.VolunteerBL();
             Volunteer v = new Volunteer()
-            { FullName = txtUsername.Text, Password = txtPassword.Password };
+            {
+                FullName = txtUsername.Text,
+                Password = txtPassword.Password
+            };
+
             Volunteer currectVolunteer = bl.Authenticate(v);
+
             if (v.FullName == "Manager" && v.Password == "123")
             {
                 MessageBox.Show($"Welcome Manager!");
@@ -52,17 +61,14 @@ namespace WPF
             else
             {
                 MessageBox.Show($"Authentication failed!");
-                //CallListWindow callListWindow = new CallListWindow();
-               // callListWindow.ShowDialog();
             }
         }
 
         private void btnRegister_Click(object sender, RoutedEventArgs e)
         {
-            AddVolanteer addVolanteer= new AddVolanteer();
+            AddVolanteer addVolanteer = new AddVolanteer();
             addVolanteer.Show();
-            this.Close();
-
+            this.Close(); 
         }
     }
-}
+    }

@@ -1,5 +1,8 @@
-﻿using DAL_interfaces;
-using DALByADO_SQL_DB;
+﻿using AutoMapper;
+using AutoMapper;
+using DAL_interfaces;
+using DTO;
+//using DALByADO_SQL_DB;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,21 +28,17 @@ namespace WPF
     public partial class ViewCalld : Window
     {
         static ICategoryDal dalCat = Cash.GetCategoryByConfig();
-        CategoryBL categorybl = new CategoryBL(dalCat);
+        CategoryBL categorybl = new CategoryBL(dalCat, BlMapper.Instance);
        // List<Category> categories = new List<Category>();
       //  Category category = new Category();
 
 
         static IcallDal dalCall = Cash.GetCallByConfig();
 
-        CallBL callbl = new CallBL(dalCall);
-        List<Call> allCalls = new List<Call>();
-
-
-
-
-        Volunteer connectVolunteer=new Volunteer();
-        List<Category> categories=new List<Category>();
+        CallBL callbl = new CallBL(dalCall, BlMapper.Instance);
+        List<CallDTO> allCalls = new List<CallDTO>();
+        Volunteer connectVolunteer = new Volunteer();
+        List<CategoryDTO> categories = new List<CategoryDTO>();
         public ViewCalld(Volunteer v)
         {
             InitializeComponent();
@@ -66,15 +65,18 @@ namespace WPF
         private void FilterButton_Click(object sender, RoutedEventArgs e)
         {
             
-                var filtered=allCalls.Where(c => c.category.IdCategory == categories[CategoriesComboBox.SelectedIndex].IdCategory).ToList();
+                var filtered = allCalls.Where(c => c.Category != null && c.Category.IdCategory == categories[CategoriesComboBox.SelectedIndex].IdCategory).ToList();
                 CallsListView.ItemsSource = filtered;
          
         }
 
         private void btnAddCall_Click(object sender, RoutedEventArgs e)
         {
-            Call selectItem= (Call)CallsListView.SelectedItem;
-            bool isAdded= callbl.UpdateCall(connectVolunteer.IdVolunteer, selectItem.IdCall);
+            CallDTO? selectItem = (CallDTO?)CallsListView.SelectedItem;
+            if (selectItem == null)
+                return;
+
+            bool isAdded = callbl.UpdateCall(connectVolunteer.IdVolunteer, selectItem.IdCall);
         if(isAdded)
             {
                 MessageBox.Show("Adding the call was successful!");

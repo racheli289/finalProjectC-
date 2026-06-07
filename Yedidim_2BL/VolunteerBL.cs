@@ -1,4 +1,8 @@
-﻿using System;
+﻿using AutoMapper;
+using BL_Interfaces;
+using DAL_interfaces;
+using DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,14 +10,20 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Yedidim_3DAL;
 using YZ_Entities;
-using DALByADO_SQL_DB;
+//using DALByADO_SQL_DB;
 namespace Yedidim_2BL
 {
-    public class VolunteerBL
+    public class VolunteerBL: IVolunteerBL
     {
         private readonly DataRepository _repo=new DataRepository();
         private readonly GeocodingService _geo =new GeocodingService();
-        private VolunteerDAL VolunteerDAL = new VolunteerDAL();
+        private IVolunteerDal _IVolunteerDal;
+        private readonly IMapper _mapper;
+        public VolunteerBL(IVolunteerDal volunteerDal, IMapper mapper)
+        {
+            this._IVolunteerDal=volunteerDal;
+            this._mapper=mapper;
+        }
         //בדיקת תקינות מספר טלפון
         private bool IsValidPhoneNumber(string phoneNumber)
         {
@@ -35,7 +45,7 @@ namespace Yedidim_2BL
 
 
         //הוספת מתנדב חדש
-        public async Task< bool> AddVolunteer(Volunteer vol)
+        public async Task< bool> AddVolunteer(VolunteerDTO vol)
         {
             //(1)בדיקה שהכתובת קיימת
             var result = await _geo.GetCoordinatesAsync(vol.Adress);
@@ -51,18 +61,24 @@ namespace Yedidim_2BL
                 throw new ArgumentException("Invalid email format.");
             // 4) שמירה ב־DAL
             //_repo.AddVolunteer(vol);
-            return VolunteerDAL.AddVolunteer(vol);
+            Volunteer vEnt= _mapper.Map<Volunteer >(vol);   
+            return _IVolunteerDal.AddVolunteer(vEnt);
           // return true;
         }
         // החזרת כל המתנדבים
-    public List<Volunteer> GetAllVolunteers()
+    public List<VolunteerDTO> GetAllVolunteers()
         {
-            return _repo.GetVolunteers(); // משתמשים ב־DAL הקיים
+            var vlDTOs = _mapper.Map<List<VolunteerDTO>>(_repo.GetVolunteers());
+            return vlDTOs;
+
+            
         }
-        public Volunteer Authenticate(Volunteer v)
+        public VolunteerDTO Authenticate(VolunteerDTO v)
         {
-             VolunteerDAL dal = new VolunteerDAL();
-            return dal.Authenticate(v);
+            //VolunteerDAL dal = new VolunteerDAL();
+            Volunteer vEnt = _mapper.Map<Volunteer>(v);
+            var retValue= _IVolunteerDal.Authenticate(vEnt);
+            return _mapper.Map<VolunteerDTO >(retValue);
         }
     }
 }
